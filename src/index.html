@@ -13,4 +13,5 @@ function toggle(i){const region=regions[current],next=new Set(region.selected);i
 function newRegion(){if(regions[current].selected.size!==5||regions.reduce((n,r)=>n+r.selected.size,0)===25)return;regions.push(freshRegion());current=regions.length-1;render()}
 function shuffle(){cells=[...Array(12).fill('X'),...Array(13).fill('Y')];for(let i=24;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}regions=[freshRegion()];current=0;grid.replaceChildren(...cells.map((letter,i)=>{const cell=document.createElement('button');cell.type='button';cell.addEventListener('click',()=>toggle(i));return cell}));render()}
 document.getElementById('shuffle').addEventListener('click',shuffle);newButton.addEventListener('click',newRegion);document.getElementById('clear').addEventListener('click',()=>{regions[current]=freshRegion();render()});shuffle();
-</script></html>
+</script><script defer src="https://feedback.shauryaswebsites.com/widget.js"></script>
+</html>
