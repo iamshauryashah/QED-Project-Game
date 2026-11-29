@@ -5,6 +5,29 @@
   "compatibility_date": "2026-11-08",
   "workers_dev": true,
   "rules": [
-    { "type": "Text", "globs": ["**/*.html"], "fallthrough": true }
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.html"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RESULTS",
+        "class_name": "SharedResults"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-shared-results",
+      "new_sqlite_classes": [
+        "SharedResults"
+      ]
+    }
   ]
 }
+
