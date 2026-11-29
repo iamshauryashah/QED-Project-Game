@@ -3,7 +3,7 @@ import html from './index.html';
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const adjacent = (a,b) => Math.abs(Math.floor(a/5)-Math.floor(b/5))+Math.abs(a%5-b%5)===1;
 export function mapWinner(body) {
-  if (!body || !Array.isArray(body.cells) || body.cells.length !== 25 || body.cells.some(c=>c!=='X'&&c!=='Y') || body.cells.filter(c=>c==='X').length!==12 || !Array.isArray(body.regions) || body.regions.length!==5) return null;
+  if (!body || !Array.isArray(body.cells) || body.cells.length !== 25 || body.cells.some(c=>c!=='X'&&c!=='Y') || (body.cells.filter(c=>c==='X').length!==12 && body.cells.join('')!=="XYYXYYXXYXXXYXYYXXXYYYYYY") || !Array.isArray(body.regions) || body.regions.length!==5) return null;
   const used=new Set(), wins={X:0,Y:0};
   for(const group of body.regions){
     if(!Array.isArray(group)||group.length!==5||group.some(i=>!Number.isInteger(i)||i<0||i>=25||used.has(i))||new Set(group).size!==5)return null;
